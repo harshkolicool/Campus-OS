@@ -1,0 +1,310 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String      @id @default(cuid())
+  name         String
+  email        String      @unique
+  role         String
+  avatar       String?
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+  student      Student?
+  faculty      Faculty?
+  mentor       Mentor?
+  createdAt    DateTime    @default(now())
+}
+
+model Department {
+  id       String          @id @default(cuid())
+  name     String
+  code     String          @unique
+  users    User[]
+  students Student[]
+  faculty  Faculty[]
+  courses  Course[]
+  subjects Subject[]
+  slots    TimetableSlot[]
+}
+
+model Course {
+  id           String     @id @default(cuid())
+  name         String
+  code         String     @unique
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+  subjects     Subject[]
+}
+
+model Subject {
+  id           String          @id @default(cuid())
+  name         String
+  code         String          @unique
+  courseId     String?
+  facultyId    String?
+  departmentId String
+  course       Course?         @relation(fields: [courseId], references: [id])
+  faculty      Faculty?        @relation(fields: [facultyId], references: [id])
+  department   Department      @relation(fields: [departmentId], references: [id])
+  timetable    TimetableSlot[]
+}
+
+model Student {
+  id                   String              @id @default(cuid())
+  userId               String              @unique
+  rollNumber           String              @unique
+  year                 Int
+  cgpa                 Float
+  attendancePercentage Float
+  assignmentScore      Float
+  internalMarks        Float
+  engagementScore      Float
+  resumeCompleteness   Float
+  mockInterviewScore   Float
+  departmentId         String
+  user                 User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  department           Department          @relation(fields: [departmentId], references: [id])
+  attendanceRecords    AttendanceRecord[]
+  skills               StudentSkill[]
+  eventRegistrations   EventRegistration[]
+  ideas                StartupIdea[]
+  teamMemberships      TeamMember[]
+  mentorRequests       MentorRequest[]
+}
+
+model Faculty {
+  id           String          @id @default(cuid())
+  userId       String          @unique
+  departmentId String
+  designation  String
+  subjects     String
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  department   Department      @relation(fields: [departmentId], references: [id])
+  subjectLinks Subject[]
+  slots        TimetableSlot[]
+}
+
+model Skill {
+  id       String         @id @default(cuid())
+  name     String         @unique
+  category String
+  students StudentSkill[]
+}
+
+model StudentSkill {
+  id        String  @id @default(cuid())
+  studentId String
+  skillId   String
+  level     Int
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  skill     Skill   @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, skillId])
+}
+
+model AttendanceRecord {
+  id        String   @id @default(cuid())
+  studentId String
+  subject   String
+  date      DateTime
+  status    String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model TimetableSlot {
+  id           String     @id @default(cuid())
+  subjectId    String
+  facultyId    String
+  departmentId String
+  room         String
+  day          String
+  startTime    String
+  endTime      String
+  subject      Subject    @relation(fields: [subjectId], references: [id])
+  faculty      Faculty    @relation(fields: [facultyId], references: [id])
+  department   Department @relation(fields: [departmentId], references: [id])
+}
+
+model HostelRoom {
+  id         String @id @default(cuid())
+  hostelName String
+  roomNumber String
+  capacity   Int
+  occupied   Int
+  status     String
+}
+
+model TransportRoute {
+  id            String @id @default(cuid())
+  routeName     String
+  vehicleNumber String
+  capacity      Int
+  occupancy     Int
+  efficiency    Float
+}
+
+model Club {
+  id          String  @id @default(cuid())
+  name        String
+  category    String
+  lead        String
+  description String
+  members     Int
+  events      Event[]
+}
+
+model Event {
+  id              String              @id @default(cuid())
+  title           String
+  club            String
+  clubId          String?
+  category        String
+  date            DateTime
+  location        String
+  capacity        Int
+  registeredCount Int
+  registrations   EventRegistration[]
+  clubLink        Club?               @relation(fields: [clubId], references: [id])
+}
+
+model EventRegistration {
+  id        String  @id @default(cuid())
+  eventId   String
+  studentId String
+  status    String
+  event     Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, studentId])
+}
+
+model StartupIdea {
+  id             String   @id @default(cuid())
+  title          String
+  description    String
+  category       String
+  ownerId        String
+  upvotes        Int
+  prototypeReady Boolean
+  mentorSupport  Boolean
+  createdAt      DateTime @default(now())
+  owner          Student  @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+}
+
+model Team {
+  id                 String                @id @default(cuid())
+  name               String
+  domain             String
+  hackathonId        String?
+  compatibilityScore Int
+  hackathon          Hackathon?            @relation(fields: [hackathonId], references: [id])
+  members            TeamMember[]
+  submissions        HackathonSubmission[]
+}
+
+model TeamMember {
+  id        String  @id @default(cuid())
+  teamId    String
+  studentId String
+  role      String
+  team      Team    @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, studentId])
+}
+
+model Mentor {
+  id           String          @id @default(cuid())
+  userId       String          @unique
+  expertise    String
+  availability String
+  rating       Float
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  requests     MentorRequest[]
+}
+
+model MentorRequest {
+  id        String  @id @default(cuid())
+  studentId String
+  mentorId  String
+  status    String
+  goal      String
+  student   Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  mentor    Mentor  @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+}
+
+model Company {
+  id     String           @id @default(cuid())
+  name   String
+  sector String
+  drives PlacementDrive[]
+}
+
+model PlacementDrive {
+  id              String   @id @default(cuid())
+  company         String
+  companyId       String?
+  role            String
+  package         String
+  eligibilityCgpa Float
+  requiredSkills  String
+  date            DateTime
+  companyLink     Company? @relation(fields: [companyId], references: [id])
+}
+
+model Hackathon {
+  id                String                      @id @default(cuid())
+  title             String
+  theme             String
+  startDate         DateTime
+  endDate           DateTime
+  status            String
+  teams             Team[]
+  problemStatements HackathonProblemStatement[]
+  submissions       HackathonSubmission[]
+}
+
+model HackathonProblemStatement {
+  id          String    @id @default(cuid())
+  hackathonId String
+  title       String
+  description String
+  domain      String
+  hackathon   Hackathon @relation(fields: [hackathonId], references: [id], onDelete: Cascade)
+}
+
+model HackathonSubmission {
+  id          String    @id @default(cuid())
+  hackathonId String
+  teamId      String
+  githubUrl   String
+  demoUrl     String?
+  score       Float
+  hackathon   Hackathon @relation(fields: [hackathonId], references: [id], onDelete: Cascade)
+  team        Team      @relation(fields: [teamId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  title     String
+  message   String
+  category  String
+  priority  String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AIInsight {
+  id        String   @id @default(cuid())
+  title     String
+  message   String
+  category  String
+  impact    String
+  createdAt DateTime @default(now())
+}

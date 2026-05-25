@@ -1,0 +1,102 @@
+import type { StartupIdea } from "@/types";
+
+export const startupIdeas: StartupIdea[] = [
+  {
+    id: "idea-1",
+    title: "AI attendance fraud detector",
+    description: "Detects proxy attendance and suspicious patterns using timetable, location, and repeated absence signals.",
+    category: "AI",
+    ownerId: "student-1",
+    ownerName: "Aarav Mehta",
+    upvotes: 94,
+    prototypeReady: true,
+    mentorSupport: true,
+    teamSize: 4,
+    skillDiversity: 86,
+    createdAt: "2026-05-18"
+  },
+  {
+    id: "idea-2",
+    title: "Smart hostel complaint resolver",
+    description: "Prioritizes hostel issues, assigns wardens, predicts repeat complaints, and tracks SLA health.",
+    category: "Campus Life",
+    ownerId: "student-2",
+    ownerName: "Diya Shah",
+    upvotes: 77,
+    prototypeReady: true,
+    mentorSupport: false,
+    teamSize: 3,
+    skillDiversity: 72,
+    createdAt: "2026-05-17"
+  },
+  {
+    id: "idea-3",
+    title: "Campus transport optimization system",
+    description: "Uses bus occupancy, route delays, and demand heatmaps to recommend shuttle allocation.",
+    category: "Sustainability",
+    ownerId: "student-3",
+    ownerName: "Kabir Rao",
+    upvotes: 68,
+    prototypeReady: false,
+    mentorSupport: true,
+    teamSize: 5,
+    skillDiversity: 81,
+    createdAt: "2026-05-15"
+  },
+  {
+    id: "idea-4",
+    title: "Student mental wellness companion",
+    description: "Privacy-preserving wellbeing check-ins and support routing with human counselor escalation.",
+    category: "Healthcare",
+    ownerId: "student-4",
+    ownerName: "Ananya Iyer",
+    upvotes: 61,
+    prototypeReady: false,
+    mentorSupport: false,
+    teamSize: 3,
+    skillDiversity: 64,
+    createdAt: "2026-05-14"
+  },
+  {
+    id: "idea-5",
+    title: "Blockchain degree verification system",
+    description: "Tamper-resistant credential proofs for recruiters and universities with QR verification.",
+    category: "Blockchain",
+    ownerId: "student-5",
+    ownerName: "Vivaan Nair",
+    upvotes: 83,
+    prototypeReady: true,
+    mentorSupport: true,
+    teamSize: 4,
+    skillDiversity: 78,
+    createdAt: "2026-05-12"
+  },
+  {
+    id: "idea-6",
+    title: "AI-powered placement preparation coach",
+    description: "Personalized learning plan, resume review, mock interview analysis, and role matching.",
+    category: "Education",
+    ownerId: "student-6",
+    ownerName: "Meera Kapoor",
+    upvotes: 89,
+    prototypeReady: true,
+    mentorSupport: true,
+    teamSize: 5,
+    skillDiversity: 90,
+    createdAt: "2026-05-10"
+  },
+  {
+    id: "idea-7",
+    title: "Smart classroom engagement tracker",
+    description: "Combines attendance, quiz response, LMS activity, and event participation into explainable engagement signals.",
+    category: "AI",
+    ownerId: "student-7",
+    ownerName: "Ishaan Patel",
+    upvotes: 55,
+    prototypeReady: false,
+    mentorSupport: true,
+    teamSize: 3,
+    skillDiversity: 70,
+    createdAt: "2026-05-09"
+  }
+];
