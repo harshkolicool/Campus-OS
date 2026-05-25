@@ -1,0 +1,10 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/pitch/page": "app/pitch/page.js",
+  "/analytics/page": "app/analytics/page.js",
+  "/academics/page": "app/academics/page.js",
+  "/api/vision/analyze-frame/route": "app/api/vision/analyze-frame/route.js",
+  "/smart-classroom/page": "app/smart-classroom/page.js",
+  "/api/vision/demo-classroom/route": "app/api/vision/demo-classroom/route.js"
+}
